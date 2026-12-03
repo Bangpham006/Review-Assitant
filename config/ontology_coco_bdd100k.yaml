@@ -1,0 +1,24 @@
+coco_to_bdd100k:
+  person: "pedestrian"
+  bicycle: "bicycle"
+  car: "car"
+  motorcycle: "motorcycle"
+  bus: "bus"
+  train: "train"
+  truck: "truck"
+  traffic light: "traffic light"
+  stop sign: "traffic sign"
+
+# Các cặp class tương đương mềm (KHÔNG báo Wrong Class)
+equivalent_pairs:
+  - ["pedestrian", "rider"]
+
+# Các cặp class hay nhầm nhẹ (phạt điểm nhẹ hơn Hard Mismatch)
+soft_confusion_pairs:
+  - ["bus", "truck"]
+  - ["bicycle", "motorcycle"]
+
+# Các class không báo Extra Box khi AI COCO không phát hiện thấy
+no_extra_flag_classes:
+  - "traffic sign"
+  - "train"

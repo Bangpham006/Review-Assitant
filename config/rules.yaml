@@ -1,0 +1,96 @@
+project_name: "BDD100K_Automotive_2D_Detection"
+default_review_budget_pct: 20.0
+cvat_base_url: "https://cvat.edufun.ai"
+
+schema:
+  allowed_classes:
+    - "pedestrian"
+    - "rider"
+    - "car"
+    - "truck"
+    - "bus"
+    - "train"
+    - "motorcycle"
+    - "bicycle"
+    - "traffic light"
+    - "traffic sign"
+  allowed_attributes:
+    - "occluded"
+    - "truncated"
+    - "trafficLightColor"
+
+geometry:
+  min_box_width_px: 10
+  min_box_height_px: 10
+  boundary_tolerance_px: 2
+  max_aspect_ratio: 12.0
+  duplicate_same_class_iou: 0.85
+
+occlusion:
+  min_overlap_ratio_for_occluded: 0.15
+  severe_overlap_ratio: 0.30
+
+visibility:
+  global_dark_mean_thresh: 45.0
+  global_blur_laplacian_thresh: 60.0
+  local_box_dark_thresh: 35.0
+  local_box_contrast_p95_p5_thresh: 25.0
+  sensitive_classes:
+    - "traffic light"
+    - "pedestrian"
+    - "rider"
+
+ai_matching:
+  match_iou_min: 0.30
+  pass_iou_tolerance: 0.70
+  loose_box_iou_upper: 0.65
+  wrong_class_iou_min: 0.50
+  extra_box_raw_ai_conf_floor: 0.15
+  min_ai_box_size_px: 14
+  per_class_conf_thresh:
+    pedestrian: 0.50
+    rider: 0.50
+    traffic light: 0.45
+    car: 0.55
+    truck: 0.55
+    bus: 0.55
+    motorcycle: 0.50
+    bicycle: 0.50
+    train: 0.60
+    traffic sign: 0.55
+
+weights:
+  safety_class_multiplier:
+    pedestrian: 1.5
+    rider: 1.5
+    traffic light: 1.4
+    bicycle: 1.3
+    motorcycle: 1.3
+    car: 1.1
+    bus: 1.2
+    truck: 1.2
+    traffic sign: 1.0
+    train: 1.0
+  ego_danger_zone:
+    x_center_min_ratio: 0.25
+    x_center_max_ratio: 0.75
+    y_bottom_min_ratio: 0.55
+    multiplier: 1.35
+  base_points:
+    AI_MISSING_OBJECT: 28.0
+    AI_WRONG_CLASS_HARD: 25.0
+    AI_WRONG_CLASS_SOFT: 12.0
+    AI_EXTRA_BOX: 14.0
+    AI_LOOSE_TIGHT_BOX: 10.0
+    RULE_SCHEMA_INVALID: 35.0
+    RULE_OCCLUSION_MISSING: 16.0
+    RULE_GEOMETRY_INVALID: 18.0
+    VIS_LOW_VISIBILITY_BOX: 10.0
+    VIS_LOW_VISIBILITY_GLOBAL: 8.0
+  subscore_caps:
+    ai_max: 65.0
+    rule_max: 50.0
+    vis_max: 20.0
+  tiers:
+    must_fix_min: 60.0
+    should_fix_min: 30.0

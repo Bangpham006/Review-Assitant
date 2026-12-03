@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Environment & Secrets
+.env
+
+# Large model weights & downloaded raw datasets
+*.pt
+*.onnx
+*.zip
+data/raw_downloads/
+data/real_street/
+data/fixtures/images/
+data/sqlite/
